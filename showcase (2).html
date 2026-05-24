@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sherly — Portfolio</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #090909;
+      --bg2: #111111;
+      --card: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+
+      --red: #ff2f5b;
+      --red-dark: #b31235;
+      --white: #f5f5f5;
+      --muted: #aaaaaa;
+
+      --shadow: 0 0 30px rgba(255,47,91,0.2);
+
+      --radius: 24px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Outfit',sans-serif;
+      background: radial-gradient(circle at top, #2b0b14 0%, #090909 45%);
+      color:var(--white);
+      overflow-x:hidden;
+    }
+
+    /* =========================
+       SCROLLBAR
+    ========================= */
+
+    ::-webkit-scrollbar{
+      width:10px;
+    }
+
+    ::-webkit-scrollbar-track{
+      background:#0a0a0a;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:var(--red);
+      border-radius:20px;
+    }
+
+    /* =========================
+       BACKGROUND EFFECTS
+    ========================= */
+
+    .blur{
+      position:fixed;
+      width:400px;
+      height:400px;
+      border-radius:50%;
+      background:rgba(255,47,91,0.15);
+      filter:blur(120px);
+      z-index:-1;
+      animation: float 8s infinite ease-in-out;
+    }
+
+    .blur.one{
+      top:-120px;
+      left:-100px;
+    }
+
+    .blur.two{
+      bottom:-150px;
+      right:-100px;
+      animation-delay:2s;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(30px);
+      }
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(15px);
+      background:rgba(0,0,0,0.3);
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-container{
+      max-width:1200px;
+      margin:auto;
+      padding:1rem 2rem;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:1.4rem;
+      font-weight:800;
+      color:var(--red);
+      letter-spacing:1px;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:2rem;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:var(--muted);
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    .nav-links a:hover{
+      color:var(--red);
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:7rem 2rem 4rem;
+    }
+
+    .hero-container{
+      max-width:1200px;
+      width:100%;
+
+      display:grid;
+      grid-template-columns:1fr 400px;
+      gap:4rem;
+      align-items:center;
+    }
+
+    .hero-text h1{
+      font-size:4.5rem;
+      line-height:1;
+      margin-bottom:1rem;
+      font-weight:800;
+    }
+
+    .hero-text h1 span{
+      color:var(--red);
+      text-shadow:0 0 20px rgba(255,47,91,0.5);
+    }
+
+    .hero-text p{
+      color:var(--muted);
+      font-size:1.1rem;
+      line-height:1.8;
+      max-width:650px;
+      margin-bottom:2rem;
+    }
+
+    .brainrot-box{
+      background:var(--card);
+      border:1px solid var(--border);
+      padding:1rem 1.2rem;
+      border-radius:18px;
+      margin-bottom:2rem;
+      backdrop-filter:blur(10px);
+      box-shadow:var(--shadow);
+    }
+
+    .brainrot-box span{
+      color:var(--red);
+      font-weight:700;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:0.9rem 1.5rem;
+      border-radius:14px;
+      text-decoration:none;
+      transition:0.3s;
+      font-weight:600;
+      border:none;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      background:var(--red);
+      color:white;
+      box-shadow:0 0 20px rgba(255,47,91,0.3);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px);
+      background:#ff456d;
+    }
+
+    .btn-secondary{
+      border:1px solid var(--border);
+      color:var(--white);
+      background:rgba(255,255,255,0.03);
+    }
+
+    .btn-secondary:hover{
+      border-color:var(--red);
+      color:var(--red);
+    }
+
+    /* =========================
+       PROFILE CARD
+    ========================= */
+
+    .profile-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:30px;
+      padding:2rem;
+      backdrop-filter:blur(10px);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .profile-card::before{
+      content:'';
+      position:absolute;
+      width:180px;
+      height:180px;
+      background:rgba(255,47,91,0.15);
+      border-radius:50%;
+      top:-60px;
+      right:-60px;
+      filter:blur(40px);
+    }
+
+    .profile-img{
+      width:100%;
+      aspect-ratio:1/1;
+      border-radius:22px;
+      overflow:hidden;
+      margin-bottom:1.5rem;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .profile-img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .profile-info h3{
+      font-size:1.7rem;
+      margin-bottom:0.5rem;
+    }
+
+    .status{
+      color:var(--red);
+      margin-bottom:1rem;
+      font-weight:600;
+    }
+
+    .mini-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:0.7rem;
+      margin-top:1rem;
+    }
+
+    .mini-tags span{
+      background:rgba(255,47,91,0.12);
+      color:#ff7894;
+      padding:0.45rem 0.9rem;
+      border-radius:999px;
+      font-size:0.85rem;
+    }
+
+    /* =========================
+       GENERAL SECTION
+    ========================= */
+
+    section{
+      max-width:1200px;
+      margin:auto;
+      padding:6rem 2rem;
+    }
+
+    .section-title{
+      font-size:2.5rem;
+      margin-bottom:3rem;
+      font-weight:800;
+    }
+
+    .section-title span{
+      color:var(--red);
+    }
+
+    /* =========================
+       ABOUT
+    ========================= */
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:1.5rem;
+    }
+
+    .about-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      padding:2rem;
+      border-radius:24px;
+      transition:0.3s;
+    }
+
+    .about-card:hover{
+      transform:translateY(-5px);
+      border-color:rgba(255,47,91,0.3);
+    }
+
+    .about-card h3{
+      margin-bottom:1rem;
+      color:var(--red);
+    }
+
+    .about-card p{
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    /* =========================
+       PROJECTS
+    ========================= */
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:1.5rem;
+    }
+
+    .project-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:28px;
+      padding:2rem;
+      transition:0.35s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .project-card::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(120deg,transparent,rgba(255,255,255,0.03),transparent);
+      transform:translateX(-100%);
+      transition:0.7s;
+    }
+
+    .project-card:hover::before{
+      transform:translateX(100%);
+    }
+
+    .project-card:hover{
+      transform:translateY(-8px);
+      border-color:rgba(255,47,91,0.4);
+      box-shadow:var(--shadow);
+    }
+
+    .project-card h3{
+      margin-bottom:1rem;
+      font-size:1.4rem;
+    }
+
+    .project-card p{
+      color:var(--muted);
+      line-height:1.8;
+      margin-bottom:1.5rem;
+    }
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:0.7rem;
+    }
+
+    .tag{
+      background:rgba(255,47,91,0.12);
+      color:#ff7894;
+      padding:0.4rem 0.8rem;
+      border-radius:999px;
+      font-size:0.8rem;
+    }
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact-box{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:28px;
+      padding:3rem;
+      text-align:center;
+    }
+
+    .contact-box p{
+      color:var(--muted);
+      margin:1rem auto 2rem;
+      max-width:600px;
+      line-height:1.8;
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:1rem;
+    }
+
+    .socials a{
+      text-decoration:none;
+      color:white;
+      background:rgba(255,255,255,0.04);
+      border:1px solid var(--border);
+      padding:1rem 1.3rem;
+      border-radius:16px;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      transform:translateY(-4px);
+      border-color:var(--red);
+      color:var(--red);
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer{
+      text-align:center;
+      padding:2rem;
+      color:#777;
+      border-top:1px solid rgba(255,255,255,0.05);
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media(max-width:900px){
+
+      .hero-container{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text{
+        text-align:center;
+      }
+
+      .hero-text p{
+        margin:auto auto 2rem;
+      }
+
+      .hero-buttons{
+        justify-content:center;
+      }
+
+      .profile-card{
+        max-width:450px;
+        margin:auto;
+      }
+
+      .hero-text h1{
+        font-size:3rem;
+      }
+    }
+
+    @media(max-width:700px){
+
+      .nav-links{
+        display:none;
+      }
+
+      .hero-text h1{
+        font-size:2.5rem;
+      }
+
+      .section-title{
+        font-size:2rem;
+      }
+
+      .profile-card{
+        padding:1.5rem;
+      }
+
+      .contact-box{
+        padding:2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- background glows -->
+  <div class="blur one"></div>
+  <div class="blur two"></div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">SHERLY.EXE</div>
+
+      <div class="nav-links">
+        <a href="#about">about</a>
+        <a href="#projects">projects</a>
+        <a href="#contact">contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-container">
+
+      <div class="hero-text">
+
+        <div class="brainrot-box">
+          Surviving only on <span>brainrot</span>, caffeine,
+          fictional characters, and late night motivation bursts
+        </div>
+
+        <h1>
+          Hola, I'm <span>Sherly</span>
+        </h1>
+
+        <p>
+          The one and only sigma rizzler in town. Im capable of finding various ways of finishing my project and is currently studying the endless cycle of creativity and stress.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">
+            View my gyat projects
+          </a>
+
+          <a href="https://github.com/bellaylrehs"
+             target="_blank"
+             class="btn btn-secondary">
+            Click for GitHub
+          </a>
+        </div>
+
+      </div>
+
+      <!-- PROFILE CARD -->
+      <div class="profile-card">
+
+        <div class="profile-img">
+
+          <!-- PUT YOUR IMAGE HERE -->
+          <img src="profile.jpeg"
+               alt="sherly profile image">
+
+        </div>
+
+        <div class="profile-info">
+
+          <h3>Sherly</h3>
+
+          <div class="status">
+            X-4 Wardayans
+          </div>
+
+          <p style="color: var(--muted); line-height:1.8;">
+            Studying coding in Wardaya High-school.
+          </p>
+
+          <div class="mini-tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Brainrot</span>
+            <span>Fantasy</span>
+            <span>GitHub</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+
+    <h2 class="section-title">
+      About <span>Me</span>
+    </h2>
+
+    <div class="about-grid">
+
+      <div class="about-card">
+        <h3>🧠 Lore</h3>
+        <p>
+          I enjoy rage-baiting and roasting people all the time. And believe it or not, I also love studying.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <h3>💻 Coding Journey</h3>
+        <p>
+          Currently learning web development and slowly turning
+          random stupid ideas into real websites and projects.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <h3>🔥 Current Obsessions</h3>
+        <p>
+          Money, sleep, and free food.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+
+    <h2 class="section-title">
+      My <span>Projects</span>
+    </h2>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1 -->
+      <div class="project-card">
+
+        <h3>🌌 Dreams</h3>
+
+        <p>
+         I always go to bed early and close my eyes, that way, dreams will appear and give me new interesting ideas.
+        </p>
+
+        <div class="tags">
+          <div class="tag">Sleep</div>
+          <div class="tag">Night time</div>
+          <div class="tag">Tired</div>
+        </div>
+
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="project-card">
+
+        <h3>🎨 Portfolio Website</h3>
+
+        <p>
+          A fully custom GitHub Pages portfolio built with HTML,
+          CSS, and a dangerous amount of aesthetic obsession.
+        </p>
+
+        <div class="tags">
+          <div class="tag">HTML</div>
+          <div class="tag">CSS</div>
+          <div class="tag">Responsive</div>
+        </div>
+
+      </div>
+
+      <!-- PROJECT 3 -->
+      <div class="project-card">
+
+        <h3>📚 Study & Notes Archive</h3>
+
+        <p>
+          Organizing school materials, summaries,
+          and notes into something less terrifying.
+        </p>
+
+        <div class="tags">
+          <div class="tag">Organization</div>
+          <div class="tag">Learning</div>
+          <div class="tag">School</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+
+    <div class="contact-box">
+
+      <h2 class="section-title">
+        Let's <span>Connect</span>
+      </h2>
+
+      <p>
+        If you're here, congratulations.
+        You've entered the portfolio of someone powered
+        entirely by creativity, sleep deprivation,
+        and dramatic fictional storytelling.
+      </p>
+
+      <div class="socials">
+
+        <a href="https://github.com/bellaylrehs" target="_blank">
+          💻 GitHub
+        </a>
+
+        <a href="#">
+          📧 Email
+        </a>
+
+        <a href="#">
+          ✨ More Coming Soon
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Sherly — built with HTML, CSS, and brainrot
+  </footer>
+
+</body>
+</html>
